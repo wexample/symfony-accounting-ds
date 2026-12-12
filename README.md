@@ -1,6 +1,6 @@
 # symfony-accounting-ds
 
-Version: 3.0.29
+Version: 3.0.30
 
 The interface of symfony-accounting: ledgers, documents and their editor, parties, chart, bank and reconciliation, entries, fiscal years, VAT, statements and exports
 
