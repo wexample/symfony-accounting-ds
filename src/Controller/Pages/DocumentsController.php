@@ -117,6 +117,9 @@ final class DocumentsController extends AbstractAccountingController
 
         return $this->renderPage(self::ROUTE_INDEX, [
             'ledger' => $ledger,
+            // A document made or received by whoever may write in the
+            // ledger only: no one else is offered either.
+            'can_edit' => $this->isGranted(LedgerPermission::EDIT->value, $ledger),
             'filters' => $filters,
             'years' => $this->years($ledger, $invoices),
             'documents' => array_map(fn (Invoice $invoice) => [

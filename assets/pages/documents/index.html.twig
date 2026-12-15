@@ -3,9 +3,9 @@
 {%- import '@WexampleSymfonyAccountingDsBundle/partials/macros.html.twig' as accounting -%}
 
 {%- set c = 'WexampleSymfonyAccountingDsBundle.common.accounting::' -%}
-{%- set ledger_actions = [
+{%- set ledger_actions = can_edit ? [
     { icon: 'ph:bold/file-plus', label: '@page::action.new' | trans, href: path('accounting_documents_new', { ledger: ledger.id }) },
-] -%}
+] : [] -%}
 
 {#- The documents, the latest first, as filtered — what they are, which way,
     their status, their year, a word of theirs —; a structured invoice
@@ -51,6 +51,7 @@
         }) }}
     </div>
 
+    {%- if can_edit -%}
     <section class="block block--card">
         <div class="block--title">
             <span class="block--title-leading">{{ icon('ph:bold/tray-arrow-down') }}</span>
@@ -65,4 +66,5 @@
             </form>
         </div>
     </section>
+    {%- endif -%}
 {%- endblock -%}

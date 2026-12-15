@@ -55,6 +55,9 @@ final class LedgersController extends AbstractAccountingController
         return $this->renderPage(self::ROUTE_SHOW, [
             'ledger' => $ledger,
             'overview' => $overview->overview($ledger),
+            // What a reader who may only look is not offered: a link to a
+            // page refused them.
+            'can_edit' => $this->isGranted(LedgerPermission::EDIT->value, $ledger),
         ]);
     }
 

@@ -40,7 +40,9 @@
                 {%- endif -%}
             </div>
             <div class="block--footer cluster">
-                {{ button_link('ph:bold/file-plus', '@page::todo.new_document' | trans, path('accounting_documents_new', params), { class: 'button--flat' }) }}
+                {%- if can_edit -%}
+                    {{ button_link('ph:bold/file-plus', '@page::todo.new_document' | trans, path('accounting_documents_new', params), { class: 'button--flat' }) }}
+                {%- endif -%}
                 {{ button_link('ph:bold/bank', '@page::todo.reconcile' | trans, path('accounting_bank_index', params), { class: 'button--flat' }) }}
             </div>
         </section>

@@ -62,7 +62,10 @@ class LedgerOrganizationSectionService implements OrganizationSectionInterface
                     $view('vat', 'ph:bold/percent', 'vat'),
                     $view('reports', 'ph:bold/chart-bar', 'reports'),
                     $view('chart', 'ph:bold/list-numbers', 'chart'),
-                    ['label' => $t.'settings', 'icon' => 'ph:bold/gear', 'route' => 'accounting_settings', 'params' => ['id' => $id]],
+                    // Its settings for whoever may change them only.
+                    ...($this->authorizationChecker->isGranted(LedgerPermission::ADMINISTER->value, $ledger)
+                        ? [['label' => $t.'settings', 'icon' => 'ph:bold/gear', 'route' => 'accounting_settings', 'params' => ['id' => $id]]]
+                        : []),
                 ],
             ],
         ];
