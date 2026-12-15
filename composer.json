@@ -1,6 +1,6 @@
 {
   "name": "wexample/symfony-accounting-ds",
-  "version": "3.0.32",
+  "version": "4.0.0",
   "type": "library",
   "license": "MIT",
   "description": "The interface of symfony-accounting: ledgers, documents and their editor, parties, chart, bank and reconciliation, entries, fiscal years, VAT, statements and exports",
@@ -23,15 +23,15 @@
   "require": {
     "php": ">=8.5",
     "wexample/symfony-helpers": ">=19.3.0",
-    "wexample/symfony-loader": ">=36.0.0",
-    "wexample/symfony-design-system": ">=60.0.0",
-    "wexample/symfony-api": ">=23.0.0",
-    "wexample/symfony-forms": ">=22.0.0",
+    "wexample/symfony-loader": ">=37.0.0",
+    "wexample/symfony-design-system": ">=61.0.0",
+    "wexample/symfony-api": ">=25.0.0",
+    "wexample/symfony-forms": ">=23.0.0",
     "wexample/symfony-money": ">=9.0.0",
     "wexample/symfony-geo": ">=10.0.0",
     "wexample/symfony-accounting": ">=11.0.0",
     "wexample/symfony-organization": ">=8.0.0",
-    "wexample/symfony-organization-ds": ">=3.0.5"
+    "wexample/symfony-organization-ds": ">=4.0.0"
   },
   "require-dev": {
     "phpunit/phpunit": "^13"
