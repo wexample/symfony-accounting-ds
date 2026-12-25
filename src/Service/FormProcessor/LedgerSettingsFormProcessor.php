@@ -14,11 +14,6 @@ use Wexample\SymfonyAccountingDs\Helper\TypedAmountHelper;
  */
 class LedgerSettingsFormProcessor extends AbstractAccountingEntityFormProcessor
 {
-    protected function getEntityClass(): string
-    {
-        return Ledger::class;
-    }
-
     protected function getPermission(): LedgerPermission
     {
         return LedgerPermission::ADMINISTER;

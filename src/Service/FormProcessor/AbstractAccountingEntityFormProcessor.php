@@ -2,14 +2,10 @@
 
 namespace Wexample\SymfonyAccountingDs\Service\FormProcessor;
 
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\Service\Attribute\Required;
-use Throwable;
-use Wexample\SymfonyAccounting\Entity\Ledger;
 use Wexample\SymfonyAccounting\Enum\LedgerPermission;
-use Wexample\SymfonyAccounting\Interface\BelongsToLedgerInterface;
 use Wexample\SymfonyForms\Controller\FormController;
 use Wexample\SymfonyForms\Service\FormProcessor\AbstractEntityFormProcessor;
 use Wexample\SymfonyHelpers\Helper\RoleHelper;
@@ -30,16 +26,11 @@ abstract class AbstractAccountingEntityFormProcessor extends AbstractEntityFormP
         $this->authorizationChecker = $authorizationChecker;
     }
 
-    /**
-     * @return class-string<Ledger|BelongsToLedgerInterface>
-     */
-    abstract protected function getEntityClass(): string;
-
     abstract protected function getPermission(): LedgerPermission;
 
     /**
      * No role of its own: the ledger's voter decides, once the entity is
-     * found (handleSubmittedRequest()).
+     * found (assertMayEdit()).
      */
     public function getRequiredRoles(): array
     {
@@ -56,18 +47,14 @@ abstract class AbstractAccountingEntityFormProcessor extends AbstractEntityFormP
         return parent::getFormActionArgs($data) + ['id' => (string) $data?->getId()];
     }
 
-    public function handleSubmittedRequest(Request $request): object
+    /**
+     * The ledger's voter, asked of the entity the form is about to edit —
+     * a ledger, or what belongs to one — on every road its submission takes.
+     */
+    protected function assertMayEdit(object $entity): void
     {
-        try {
-            $entity = $this->entityManager->find($this->getEntityClass(), (string) $request->attributes->get('id'));
-        } catch (Throwable) {
-            $entity = null;
-        }
-
-        if (! $entity || ! $this->authorizationChecker->isGranted($this->getPermission()->value, $entity)) {
+        if (! $this->authorizationChecker->isGranted($this->getPermission()->value, $entity)) {
             throw new NotFoundHttpException();
         }
-
-        return $entity;
     }
 }

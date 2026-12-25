@@ -22,11 +22,6 @@ class PartyFormProcessor extends AbstractAccountingEntityFormProcessor
         $this->partyService = $partyService;
     }
 
-    protected function getEntityClass(): string
-    {
-        return Party::class;
-    }
-
     protected function getPermission(): LedgerPermission
     {
         return LedgerPermission::EDIT;
