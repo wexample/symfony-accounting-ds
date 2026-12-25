@@ -116,6 +116,11 @@ final class DocumentsController extends AbstractAccountingController
         }
 
         $today = new DateTimeImmutable('today');
+        $documents = $query->getQuery()->getResult();
+        // Whose each row is, and what its total and what is left of it are
+        // computed from: read for the page rather than row by row.
+        $invoices->loadParties($documents);
+        $invoices->loadAmounts($documents);
 
         return $this->renderPage(self::ROUTE_INDEX, [
             'ledger' => $ledger,
@@ -130,7 +135,7 @@ final class DocumentsController extends AbstractAccountingController
                 'late' => $invoice->getType()->isPayable() && ! $invoice->isEditable() && $invoice->calcDateDue() < $today,
                 'total' => $invoice->calcPriceBreakdown()->getFinal(),
                 'due' => $invoice->getType()->isPayable() && ! $invoice->isEditable() ? $invoice->calcRemainingAmount() : null,
-            ], $query->getQuery()->getResult()),
+            ], $documents),
         ]);
     }
 

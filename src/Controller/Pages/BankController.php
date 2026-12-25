@@ -334,12 +334,8 @@ final class BankController extends AbstractAccountingController
             'ledger' => $ledger,
             'line' => $line,
             'proposals' => $line->isSettled() || $line->isTransfer() ? [] : $matching->propose($line),
-            // What money coming in pays: a sale, or a purchase credited; the
-            // reverse for money going out.
-            'invoices' => array_values(array_filter(
-                $invoices->findAwaitingPayment($ledger),
-                static fn (Invoice $invoice) => $invoice->getPaymentSign() * ($invoice->isCreditNote() ? -1 : 1) === $sign
-            )),
+            // Offered to a line still to explain only, as the proposals are.
+            'invoices' => $line->isSettled() || $line->isTransfer() ? [] : $this->payable($ledger, $sign, $invoices),
             'transfer_candidates' => $line->isTransfer() ? [] : $transactions->findTransferCandidates($line, self::TRANSFER_WINDOW_DAYS),
             'peer' => $line->getTransferPeer() ?? $transactions->findTransferSource($line),
             'can_edit' => $this->isGranted(LedgerPermission::EDIT->value, $ledger),
@@ -467,6 +463,27 @@ final class BankController extends AbstractAccountingController
 
             return null;
         }, 'unlinked');
+    }
+
+    /**
+     * What money coming in pays: a sale, or a purchase credited; the reverse
+     * for money going out. Each is offered with its party's name and what is
+     * left of it: the names are read for all of them, as what is left is.
+     *
+     * @return list<Invoice>
+     */
+    private function payable(
+        Ledger $ledger,
+        int $sign,
+        InvoiceRepository $invoices
+    ): array {
+        $payable = array_values(array_filter(
+            $invoices->findAwaitingPayment($ledger),
+            static fn (Invoice $invoice) => $invoice->getPaymentSign() * ($invoice->isCreditNote() ? -1 : 1) === $sign
+        ));
+        $invoices->loadParties($payable);
+
+        return $payable;
     }
 
     /**
