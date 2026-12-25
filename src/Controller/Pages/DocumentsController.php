@@ -109,7 +109,9 @@ final class DocumentsController extends AbstractAccountingController
         }
 
         if ('' !== $filters['search']) {
-            $query->andWhere('LOWER(invoice.number) LIKE :search OR LOWER(invoice.title) LIKE :search OR LOWER(party.name) LIKE :search')
+            // The name of a party is its organization's.
+            $query->leftJoin('party.organization', 'organization')
+                ->andWhere('LOWER(invoice.number) LIKE :search OR LOWER(invoice.title) LIKE :search OR LOWER(organization.name) LIKE :search')
                 ->setParameter('search', '%'.mb_strtolower($filters['search']).'%');
         }
 
