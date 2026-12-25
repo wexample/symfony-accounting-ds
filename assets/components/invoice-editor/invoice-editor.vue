@@ -128,8 +128,11 @@ export default {
 
       if (field === 'currencyCode') {
         value = String(value).trim().toUpperCase() || null;
-      } else if (field === 'party' || field === 'dateValidUntil' || field === 'title' || field === 'note' || field === 'exchangeRate') {
+      } else if (field === 'exchangeRate') {
+        // A rate typed with a comma for its decimals; a title or a note keeps its commas.
         value = value === '' ? null : String(value).replace(',', '.');
+      } else if (field === 'party' || field === 'dateValidUntil' || field === 'title' || field === 'note') {
+        value = value === '' ? null : String(value);
       } else if (field === 'paymentTermDays') {
         value = value === '' ? null : Number(value);
       }
